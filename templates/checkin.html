@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check In — Tool Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="checkin">
+    <header>
+        <a href="/" id="back-btn" class="back-link">&#8592; Back</a>
+        <span>Check In a Tool</span>
+    </header>
+
+    <main>
+        <p class="instruction">Select which tool to check in</p>
+        <div class="tool-icons selectable" id="tool-list">
+            <p class="empty-msg" id="empty-msg">Loading...</p>
+        </div>
+    </main>
+
+    <div class="overlay hidden" id="flow-popup">
+        <div class="overlay-card">
+            <h2 id="popup-tool-name"></h2>
+            <ul class="step-list">
+                <li class="step" id="step-rfid">
+                    <span class="checkbox" id="check-rfid"></span>
+                    <span>Scan RFID</span>
+                </li>
+                <li class="step" id="step-tool">
+                    <span class="checkbox" id="check-tool"></span>
+                    <span id="step-tool-label">Place tool on shelf</span>
+                    <button class="confirm-btn hidden" id="confirm-physical-btn" onclick="confirmPhysical()">
+                        Done &mdash; I placed the tool
+                    </button>
+                </li>
+            </ul>
+            <div class="name-form hidden" id="name-form">
+                <p>Unknown card &mdash; enter your name:</p>
+                <input id="name-input" type="text" placeholder="Your name" autocomplete="off">
+                <button onclick="submitName()">Save</button>
+            </div>
+            <button class="cancel-btn" onclick="cancelFlow()">Cancel</button>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

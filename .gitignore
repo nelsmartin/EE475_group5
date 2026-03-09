@@ -1,0 +1,15 @@
+rfid.db
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.env
+*.log
+
+# Virtual environment (installed at repo root)
+bin/
+lib/
+lib64
+lib64/
+include/
+pyvenv.cfg

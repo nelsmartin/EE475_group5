@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tool Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="home">
+    <header>
+        <span>Tool Tracker</span>
+    </header>
+
+    <main>
+        <div class="tool-grid-container">
+            <section class="tool-column">
+                <h2>Available</h2>
+                <div class="tool-icons" id="tools-in">
+                    <p class="empty-msg">Loading...</p>
+                </div>
+            </section>
+            <section class="tool-column">
+                <h2>Checked Out</h2>
+                <div class="tool-icons" id="tools-out">
+                    <p class="empty-msg">Loading...</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="action-bar">
+        <a href="/checkout" class="btn-checkout">Check Out</a>
+        <a href="/checkin" class="btn-checkin">Check In</a>
+        <form method="POST" action="/clear" onsubmit="return confirm('Clear ALL data? This cannot be undone.');" style="margin:0">
+            <button type="submit" class="btn-clear">Clear All</button>
+        </form>
+    </footer>
+
+    <div class="overlay hidden" id="warning-overlay">
+        <div class="overlay-card warning-card">
+            <p id="warning-text"></p>
+            <button class="dismiss-btn" onclick="dismissWarning()">OK</button>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

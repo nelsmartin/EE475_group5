@@ -1,0 +1,443 @@
+/* ---- Reset & Variables ---- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --color-bg:         #0f1117;
+    --color-surface:    #1c1f2e;
+    --color-card:       #252a3a;
+    --color-accent-out: #3a7bd5;
+    --color-accent-in:  #2ecc71;
+    --color-danger:     #e74c3c;
+    --color-text:       #e8eaf0;
+    --color-muted:      #8890a4;
+    --color-success:    #2ecc71;
+    --radius-icon:      16px;
+    --icon-size:        96px;
+    --header-height:    60px;
+    --footer-height:    72px;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+/* ---- Header ---- */
+header {
+    height: var(--header-height);
+    background-color: var(--color-surface);
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+    gap: 0.75rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    flex-shrink: 0;
+}
+
+.back-link {
+    color: var(--color-accent-out);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* ---- Main ---- */
+main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.25rem 1.5rem;
+}
+
+/* ---- Home: Two-column grid ---- */
+.tool-grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    height: 100%;
+}
+
+.tool-column h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--color-muted);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid;
+}
+
+.tool-column:first-child h2 {
+    border-color: var(--color-accent-in);
+}
+
+.tool-column:last-child h2 {
+    border-color: var(--color-accent-out);
+}
+
+/* ---- Tool Icons Container ---- */
+.tool-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* ---- Tool Card ---- */
+.tool-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    width: var(--icon-size);
+}
+
+.tool-card.selectable {
+    cursor: pointer;
+}
+
+.tool-card.selectable:hover .icon-box,
+.tool-card.selectable:focus .icon-box {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* ---- Icon Box ---- */
+.icon-box {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    border-radius: var(--radius-icon);
+    background-color: var(--color-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    border: 2px solid transparent;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.status-in .icon-box {
+    border-color: var(--color-accent-in);
+}
+
+.status-out .icon-box {
+    border-color: var(--color-accent-out);
+}
+
+.tool-name {
+    font-size: 0.68rem;
+    color: var(--color-text);
+    text-align: center;
+    font-weight: 500;
+    line-height: 1.3;
+    max-width: var(--icon-size);
+    word-break: break-word;
+}
+
+.tool-holder {
+    font-size: 0.62rem;
+    color: var(--color-muted);
+    text-align: center;
+    max-width: var(--icon-size);
+    word-break: break-word;
+}
+
+/* ---- Instruction ---- */
+.instruction {
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    margin-bottom: 1.25rem;
+}
+
+/* ---- Empty message ---- */
+.empty-msg {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    font-style: italic;
+    padding: 0.5rem 0;
+}
+
+/* ---- Footer Action Bar ---- */
+.action-bar {
+    height: var(--footer-height);
+    background-color: var(--color-surface);
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    flex-shrink: 0;
+}
+
+.action-bar a,
+.action-bar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.action-bar a:hover,
+.action-bar button:hover {
+    opacity: 0.85;
+}
+
+.btn-checkout {
+    background-color: var(--color-accent-in);
+    color: #0f1117;
+}
+
+.btn-checkin {
+    background-color: var(--color-accent-out);
+    color: white;
+}
+
+.btn-clear {
+    background-color: transparent;
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger) !important;
+    font-size: 0.8rem !important;
+    padding: 0.5rem 1rem !important;
+}
+
+/* ---- Overlay ---- */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 1rem;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay-card {
+    background-color: var(--color-surface);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 440px;
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.overlay-card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-text);
+}
+
+/* ---- Warning Card ---- */
+.warning-card p {
+    font-size: 1rem;
+    color: var(--color-text);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.dismiss-btn {
+    width: 100%;
+    padding: 0.7rem;
+    background-color: var(--color-danger);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.dismiss-btn:hover {
+    opacity: 0.85;
+}
+
+/* ---- Step List ---- */
+.step-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-card);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.9rem;
+    flex-wrap: wrap;
+    transition: opacity 0.2s;
+}
+
+.step.done {
+    opacity: 0.7;
+}
+
+/* ---- Checkbox ---- */
+.checkbox {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--color-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    transition: background-color 0.2s, border-color 0.2s;
+    font-weight: bold;
+    color: transparent;
+}
+
+.step.done .checkbox {
+    background-color: var(--color-success);
+    border-color: var(--color-success);
+    color: #0f1117;
+}
+
+/* ---- Confirm Physical Button ---- */
+.confirm-btn {
+    margin-left: auto;
+    padding: 0.45rem 0.85rem;
+    background-color: var(--color-accent-in);
+    color: #0f1117;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    white-space: nowrap;
+}
+
+.confirm-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.confirm-btn.hidden {
+    display: none;
+}
+
+/* ---- Name Form ---- */
+.name-form {
+    background-color: var(--color-card);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.name-form p {
+    font-size: 0.82rem;
+    color: var(--color-muted);
+}
+
+.name-form input {
+    padding: 0.6rem 0.75rem;
+    background-color: var(--color-bg);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    color: var(--color-text);
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.name-form input:focus {
+    border-color: var(--color-accent-out);
+}
+
+.name-form button {
+    padding: 0.6rem;
+    background-color: var(--color-accent-out);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.name-form button:hover {
+    opacity: 0.85;
+}
+
+/* ---- Cancel Button ---- */
+.cancel-btn {
+    width: 100%;
+    padding: 0.7rem;
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    margin-top: 0.5rem;
+}
+
+.cancel-btn:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* ---- Utility ---- */
+.hidden {
+    display: none !important;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 500px) {
+    .tool-grid-container {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        font-size: 1rem;
+    }
+
+    .action-bar {
+        gap: 0.5rem;
+        padding: 0 0.75rem;
+    }
+}
